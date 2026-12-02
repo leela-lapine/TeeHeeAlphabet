@@ -27,11 +27,6 @@ const zJokeItems = [
         wiki_url: "https://stardewvalleywiki.com/Perfection"
     }, 
     {
-        name: "Zero items missing from the collection tab",
-        local_image_path: "stardew_item_images/Z/ShippingCollection.png",
-        wiki_url: "https://stardewvalleywiki.com/Perfection"
-    }, 
-    {
         name: "Zero unshipped items",
         local_image_path: "stardew_item_images/Z/ShippingCollection.png",
         wiki_url: "https://stardewvalleywiki.com/Perfection"
