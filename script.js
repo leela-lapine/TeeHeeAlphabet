@@ -13,42 +13,42 @@ let wildcardMode = false;
 const zJokeItems = [
     {
         name: "Zero Percent Missing from the Perfection Tracker",
-        local_image_path: "stardew_item_images/G/Golden_Clock.png",
+        local_image_path: "stardew_item_images/Z/PerfectionTracker.png",
         wiki_url: "https://stardewvalleywiki.com/Perfection"
     },
     {
         name: "Zperfection",
-        local_image_path: "stardew_item_images/S/Stardrop.png",
+        local_image_path: "stardew_item_images/Z/PerfectionTracker.png",
         wiki_url: "https://stardewvalleywiki.com/Perfection"
     }, 
     {
         name: "Zoom in on that perfection tracker",
-        local_image_path: "stardew_item_images/S/Stardrop.png",
+        local_image_path: "stardew_item_images/Z/PerfectionTrackerZoomed.png",
         wiki_url: "https://stardewvalleywiki.com/Perfection"
     }, 
     {
         name: "Zero items missing from the collection tab",
-        local_image_path: "stardew_item_images/S/Stardrop.png",
+        local_image_path: "stardew_item_images/Z/ShippingCollection.png",
         wiki_url: "https://stardewvalleywiki.com/Perfection"
     }, 
     {
         name: "Zero unshipped items",
-        local_image_path: "stardew_item_images/S/Stardrop.png",
+        local_image_path: "stardew_item_images/Z/ShippingCollection.png",
         wiki_url: "https://stardewvalleywiki.com/Perfection"
     }, 
     {
         name: "Zzz you’re going to have to sleep a lot for perfection",
-        local_image_path: "stardew_item_images/S/Stardrop.png",
+        local_image_path: "stardew_item_images/Z/Summit.png",
         wiki_url: "https://stardewvalleywiki.com/Perfection"
     }, 
     {
-        name: "Zzz you’re going to have to sleep a lot for perfection",
-        local_image_path: "stardew_item_images/S/Stardrop.png",
+        name: "Zee you at the zummit",
+        local_image_path: "stardew_item_images/Z/Summit.png",
         wiki_url: "https://stardewvalleywiki.com/Perfection"
     }, 
     {
         name: "Zero hearts missing from friendship ",
-        local_image_path: "stardew_item_images/S/Stardrop.png",
+        local_image_path: "stardew_item_images/Z/Friendship.png",
         wiki_url: "https://stardewvalleywiki.com/Perfection"
     }
 ];
