@@ -9,6 +9,51 @@ let currentItem = null;
 let isDayMode = false;
 let wildcardMode = false;
 
+// meme results 
+const zJokeItems = [
+    {
+        name: "Zero Percent Missing from the Perfection Tracker",
+        local_image_path: "stardew_item_images/G/Golden_Clock.png",
+        wiki_url: "https://stardewvalleywiki.com/Perfection"
+    },
+    {
+        name: "Zperfection",
+        local_image_path: "stardew_item_images/S/Stardrop.png",
+        wiki_url: "https://stardewvalleywiki.com/Perfection"
+    }, 
+    {
+        name: "Zoom in on that perfection tracker",
+        local_image_path: "stardew_item_images/S/Stardrop.png",
+        wiki_url: "https://stardewvalleywiki.com/Perfection"
+    }, 
+    {
+        name: "Zero items missing from the collection tab",
+        local_image_path: "stardew_item_images/S/Stardrop.png",
+        wiki_url: "https://stardewvalleywiki.com/Perfection"
+    }, 
+    {
+        name: "Zero unshipped items",
+        local_image_path: "stardew_item_images/S/Stardrop.png",
+        wiki_url: "https://stardewvalleywiki.com/Perfection"
+    }, 
+    {
+        name: "Zzz you’re going to have to sleep a lot for perfection",
+        local_image_path: "stardew_item_images/S/Stardrop.png",
+        wiki_url: "https://stardewvalleywiki.com/Perfection"
+    }, 
+    {
+        name: "Zzz you’re going to have to sleep a lot for perfection",
+        local_image_path: "stardew_item_images/S/Stardrop.png",
+        wiki_url: "https://stardewvalleywiki.com/Perfection"
+    }, 
+    {
+        name: "Zero hearts missing from friendship ",
+        local_image_path: "stardew_item_images/S/Stardrop.png",
+        wiki_url: "https://stardewvalleywiki.com/Perfection"
+    }
+];
+
+
 // make alphabet buttons
 function createAlphabet() {
     const alphabetContainer = document.getElementById('alphabet');
@@ -144,8 +189,13 @@ function selectLetter(letter) {
         return;
     }
     
-    // pick the final random item
-    const finalItem = itemsForLetter[Math.floor(Math.random() * itemsForLetter.length)];
+    // pick the final random item now with teehee logic for Z to start with 
+    let finalItem;
+    if (letter === 'Z' && zJokeItems.length > 0) {
+        finalItem = zJokeItems[Math.floor(Math.random() * zJokeItems.length)];
+    } else {
+        finalItem = itemsForLetter[Math.floor(Math.random() * itemsForLetter.length)];
+    }
     
     // preload images before starting animation to things don't look CRAZY 
     preloadImages(itemsForLetter, () => {
