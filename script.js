@@ -9,45 +9,47 @@ let currentItem = null;
 let isDayMode = false;
 let wildcardMode = false;
 
-// meme results 
-const zJokeItems = [
-    {
-        name: "Zero Percent Missing from the Perfection Tracker",
-        local_image_path: "stardew_item_images/Z/PerfectionTracker.png",
-        wiki_url: "https://stardewvalleywiki.com/Perfection"
-    },
-    {
-        name: "Zperfection",
-        local_image_path: "stardew_item_images/Z/PerfectionTracker.png",
-        wiki_url: "https://stardewvalleywiki.com/Perfection"
-    }, 
-    {
-        name: "Zoom in on that perfection tracker",
-        local_image_path: "stardew_item_images/Z/PerfectionTrackerZoomed.png",
-        wiki_url: "https://stardewvalleywiki.com/Perfection"
-    }, 
-    {
-        name: "Zero unshipped items",
-        local_image_path: "stardew_item_images/Z/ShippingCollection.png",
-        wiki_url: "https://stardewvalleywiki.com/Perfection"
-    }, 
-    {
-        name: "Zzz you’re going to have to sleep a lot for perfection",
-        local_image_path: "stardew_item_images/Z/Summit.png",
-        wiki_url: "https://stardewvalleywiki.com/Perfection"
-    }, 
-    {
-        name: "Zee you at the zummit",
-        local_image_path: "stardew_item_images/Z/Summit.png",
-        wiki_url: "https://stardewvalleywiki.com/Perfection"
-    }, 
-    {
-        name: "Zero hearts missing from friendship ",
-        local_image_path: "stardew_item_images/Z/Friendship.png",
-        wiki_url: "https://stardewvalleywiki.com/Perfection"
-    }
-];
+// commenting this out in case i break everything
+//const zJokeItems = [
+   // {
+    //    name: "Zero Percent Missing from the Perfection Tracker",
+    //    local_image_path: "stardew_item_images/Z/PerfectionTracker.png",
+  //      wiki_url: "https://stardewvalleywiki.com/Perfection"
+ //   },
+//    {
+   //     name: "Zperfection",
+  //      local_image_path: "stardew_item_images/Z/PerfectionTracker.png",
+   //     wiki_url: "https://stardewvalleywiki.com/Perfection"
+//    }, 
+//    {
+  //      name: "Zoom in on that perfection tracker",
+  //      local_image_path: "stardew_item_images/Z/PerfectionTrackerZoomed.png",
+  //      wiki_url: "https://stardewvalleywiki.com/Perfection"
+//    }, 
+//    {
+ //       name: "Zero unshipped items",
+  //      local_image_path: "stardew_item_images/Z/ShippingCollection.png",
+ //       wiki_url: "https://stardewvalleywiki.com/Perfection"
+ //   }, 
+ //   {
+  //      name: "Zzz you’re going to have to sleep a lot for perfection",
+  //      local_image_path: "stardew_item_images/Z/Summit.png",
+   //     wiki_url: "https://stardewvalleywiki.com/Perfection"
+//    }, 
+//    {
+   //     name: "Zee you at the zummit",
+   //     local_image_path: "stardew_item_images/Z/Summit.png",
+   //     wiki_url: "https://stardewvalleywiki.com/Perfection"
+ //   }, 
+//    {
+   //     name: "Zero hearts missing from friendship ",
+   //     local_image_path: "stardew_item_images/Z/Friendship.png",
+    //    wiki_url: "https://stardewvalleywiki.com/Perfection"
+//    }
+//];
 
+//new stuff for full joke alphabet, there's two new functions right after parseCSVLine too
+let jokeItems = [];
 
 // make alphabet buttons
 function createAlphabet() {
@@ -120,6 +122,38 @@ function parseCSVLine(line) {
     return result;
 }
 
+// Load the joke results
+async function loadJokes() {
+    try {
+        const response = await fetch('joke_items.csv');
+        const csvText = await response.text();
+        jokeItems = csvToObjects(csvText);
+        console.log(`Loaded ${jokeItems.length} jokes`);
+    } catch (error) {
+        console.error('Error loading jokes:', error);
+    }
+}
+
+// Turn CSV text into a list of objects
+function csvToObjects(csvText) {
+    const lines = csvText.split('\n');
+    const headers = parseCSVLine(lines[0]).map(h => h.replace(/^\uFEFF/, '').trim());
+    const results = [];
+
+    for (let i = 1; i < lines.length; i++) {
+        if (!lines[i].trim()) continue;
+        const values = parseCSVLine(lines[i]);
+        if (values.length === headers.length) {
+            const row = {};
+            headers.forEach((header, index) => {
+                row[header] = values[index];
+            });
+            results.push(row);
+        }
+    }
+    return results;
+}
+
 // updated selectLetter to accomodate preloads 
 function selectLetter(letter) {
     selectedLetter = letter;
@@ -184,10 +218,14 @@ function selectLetter(letter) {
         return;
     }
     
-    // pick the final random item now with teehee logic for Z to start with 
+    // Pick the final item: land on a joke if this letter has any
+    const jokesForLetter = jokeItems.filter(joke =>
+        (joke.letter || '').trim().toUpperCase() === letter
+    );
+
     let finalItem;
-    if (letter === 'Z' && zJokeItems.length > 0) {
-        finalItem = zJokeItems[Math.floor(Math.random() * zJokeItems.length)];
+    if (jokesForLetter.length > 0 && !(letter === 'X' && wildcardMode)) {
+        finalItem = jokesForLetter[Math.floor(Math.random() * jokesForLetter.length)];
     } else {
         finalItem = itemsForLetter[Math.floor(Math.random() * itemsForLetter.length)];
     }
@@ -197,6 +235,8 @@ function selectLetter(letter) {
         // start animation after images are loaded
         slotMachineAnimation(itemsForLetter, finalItem);
     });
+
+    
 }
 
 
@@ -399,6 +439,7 @@ function setupWildcardMode() {
 window.addEventListener('load', () => {
     createAlphabet();
     loadItems();
+    loadJokes();
     setupToggleButtons();
     setupWildcardMode(); //new for wildcare mode 
     document.getElementById('modeToggle').addEventListener('click', toggleDayNight);
